@@ -49,13 +49,18 @@ jobs:
         run: |
           IOS_APP=$(find build/ios/Build/Products -path "*/Release-iphoneos/DeepSeekWatch.app" -type d | head -n 1)
           WATCH_APP=$(find build/watch/Build/Products -name "DeepSeekWatch Watch App.app" -type d | head -n 1)
+          echo "IOS_APP=$IOS_APP"
+          echo "WATCH_APP=$WATCH_APP"
+          find build/ios/Build/Products -maxdepth 3 -type d -name "*.app" -print
+          find build/watch/Build/Products -maxdepth 3 -type d -name "*.app" -print
           test -d "$IOS_APP"
           test -d "$WATCH_APP"
           mkdir -p "$IOS_APP/Watch" Payload
           cp -R "$WATCH_APP" "$IOS_APP/Watch/"
           cp -R "$IOS_APP" Payload/
           WATCH_NAME=$(basename "$WATCH_APP")
-          test -d "Payload/DeepSeekWatch.app/Watch/$WATCH_NAME"
+          EMBEDDED_APP=$(find "Payload/DeepSeekWatch.app" -path "*/Watch/$WATCH_NAME" -type d | head -n 1)
+          test -d "$EMBEDDED_APP"
           zip -qry DeepSeekWatch-complete-unsigned.ipa Payload
 
       - name: Upload complete IPA
