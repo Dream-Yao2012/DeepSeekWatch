@@ -1,0 +1,11 @@
+name: Build DeepSeekWatch
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -project DeepSeekWatch.xcodeproj -scheme DeepSeekWatch -sdk watchos -destination 'generic/platform=watchOS' CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
