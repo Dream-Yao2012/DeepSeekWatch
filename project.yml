@@ -26,6 +26,7 @@ targets:
       - target: DeepSeekWatch Watch App
         embed: true
         platformFilter: iOS
+        destinationFilters: [iOS]
 
   DeepSeekWatch Watch App:
     type: application.watchapp2
