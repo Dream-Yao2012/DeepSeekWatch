@@ -1,0 +1,37 @@
+name: DeepSeekWatch
+
+options:
+  bundleIdPrefix: com.dreamyao2012
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "11.5"
+
+targets:
+  DeepSeekWatchHost:
+    type: application
+    platform: iOS
+    sources:
+      - path: DeepSeekWatchHost
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.dreamyao2012.DeepSeekWatchHost
+      PRODUCT_NAME: DeepSeekWatch
+      SWIFT_VERSION: "6.0"
+      TARGETED_DEVICE_FAMILY: "1,2"
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_CFBundleDisplayName: DeepSeekWatch
+    dependencies:
+      - target: DeepSeekWatch
+        embed: true
+
+  DeepSeekWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: DeepSeekWatch
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.dreamyao2012.DeepSeekWatch.watchkitapp
+      PRODUCT_NAME: DeepSeekWatch
+      SWIFT_VERSION: "6.0"
+      TARGETED_DEVICE_FAMILY: "4"
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_WKWatchKitApp: YES
