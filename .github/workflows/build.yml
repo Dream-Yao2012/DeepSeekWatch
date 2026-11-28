@@ -48,7 +48,7 @@ jobs:
       - name: Embed Watch app and package IPA
         run: |
           IOS_APP=$(find build/ios/Build/Products -path "*/Release-iphoneos/DeepSeekWatch.app" -type d | head -n 1)
-          WATCH_APP=$(find build/watch/Build/Products -name "DeepSeekWatch Watch App.app" -type d | head -n 1)
+          WATCH_APP=$(find build/watch/Build/Products -path "*/Release-watchos/DeepSeekWatch.app" -type d | head -n 1)
           echo "IOS_APP=$IOS_APP"
           echo "WATCH_APP=$WATCH_APP"
           find build/ios/Build/Products -maxdepth 3 -type d -name "*.app" -print
