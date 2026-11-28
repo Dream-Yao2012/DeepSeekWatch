@@ -34,7 +34,7 @@ targets:
       - path: DeepSeekWatch
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.dreamyao2012.DeepSeekWatch.watchkitapp
-      PRODUCT_NAME: DeepSeekWatch
+      PRODUCT_NAME: DeepSeekWatch Watch App
       TARGETED_DEVICE_FAMILY: "4"
       GENERATE_INFOPLIST_FILE: YES
       INFOPLIST_KEY_WKWatchKitApp: YES
