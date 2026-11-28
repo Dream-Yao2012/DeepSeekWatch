@@ -1,0 +1,39 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  111111111111111111111111 = {isa = PBXProject; buildConfigurationList = 999999999999999999999999; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; mainGroup = 222222222222222222222222; productRefGroup = 333333333333333333333333; projectDirPath = ""; projectRoot = ""; targets = (444444444444444444444444); };
+  222222222222222222222222 = {isa = PBXGroup; children = (555555555555555555555555, 333333333333333333333333); sourceTree = "<group>"; };
+  333333333333333333333333 = {isa = PBXGroup; children = (666666666666666666666666); name = Products; sourceTree = "<group>"; };
+  555555555555555555555555 = {isa = PBXGroup; children = (700000000000000000000001,700000000000000000000002,700000000000000000000003,700000000000000000000004,700000000000000000000005,700000000000000000000006,700000000000000000000007,700000000000000000000008); path = DeepSeekWatch; sourceTree = "<group>"; };
+  700000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepSeekWatchApp.swift; sourceTree = "<group>"; };
+  700000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
+  700000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+  700000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepSeekAPIClient.swift; sourceTree = "<group>"; };
+  700000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
+  700000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+  700000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+  700000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+  666666666666666666666666 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = DeepSeekWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  800000000000000000000001 = {isa = PBXBuildFile; fileRef = 700000000000000000000001; };
+  800000000000000000000002 = {isa = PBXBuildFile; fileRef = 700000000000000000000002; };
+  800000000000000000000003 = {isa = PBXBuildFile; fileRef = 700000000000000000000003; };
+  800000000000000000000004 = {isa = PBXBuildFile; fileRef = 700000000000000000000004; };
+  800000000000000000000005 = {isa = PBXBuildFile; fileRef = 700000000000000000000005; };
+  800000000000000000000006 = {isa = PBXBuildFile; fileRef = 700000000000000000000006; };
+  800000000000000000000007 = {isa = PBXBuildFile; fileRef = 700000000000000000000007; };
+  900000000000000000000001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (800000000000000000000001,800000000000000000000002,800000000000000000000003,800000000000000000000004,800000000000000000000005,800000000000000000000006,800000000000000000000007); runOnlyForDeploymentPostprocessing = 0; };
+  900000000000000000000002 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  900000000000000000000003 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  444444444444444444444444 = {isa = PBXNativeTarget; buildConfigurationList = 999999999999999999999998; buildPhases = (900000000000000000000001,900000000000000000000002,900000000000000000000003); name = DeepSeekWatch; productName = DeepSeekWatch; productReference = 666666666666666666666666; productType = "com.apple.product-type.application.watchapp2"; };
+  AAAAAAAAAAAAAAAAAAAAAAAA = {isa = XCBuildConfiguration; buildSettings = {SWIFT_VERSION = 6.0;}; name = Debug; };
+  BBBBBBBBBBBBBBBBBBBBBBBB = {isa = XCBuildConfiguration; buildSettings = {SWIFT_VERSION = 6.0;}; name = Release; };
+  CCCCCCCCCCCCCCCCCCCCCCCC = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; CODE_SIGNING_REQUIRED = NO; INFOPLIST_FILE = DeepSeekWatch/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.dreamyao2012.DeepSeekWatch; PRODUCT_NAME = DeepSeekWatch; SDKROOT = watchos; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 4; WATCHOS_DEPLOYMENT_TARGET = 26.0;}; name = Debug; };
+  DDDDDDDDDDDDDDDDDDDDDDDD = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; CODE_SIGNING_REQUIRED = NO; INFOPLIST_FILE = DeepSeekWatch/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.dreamyao2012.DeepSeekWatch; PRODUCT_NAME = DeepSeekWatch; SDKROOT = watchos; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 4; WATCHOS_DEPLOYMENT_TARGET = 26.0;}; name = Release; };
+  999999999999999999999999 = {isa = XCConfigurationList; buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAAAA,BBBBBBBBBBBBBBBBBBBBBBBB); defaultConfigurationName = Release; };
+  999999999999999999999998 = {isa = XCConfigurationList; buildConfigurations = (CCCCCCCCCCCCCCCCCCCCCCCC,DDDDDDDDDDDDDDDDDDDDDDDD); defaultConfigurationName = Release; };
+ };
+ rootObject = 111111111111111111111111;
+}
