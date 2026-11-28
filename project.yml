@@ -22,11 +22,6 @@ targets:
       GENERATE_INFOPLIST_FILE: YES
       INFOPLIST_KEY_CFBundleDisplayName: DeepSeekWatch
       INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
-    dependencies:
-      - target: DeepSeekWatch Watch App
-        embed: true
-        platformFilter: iOS
-        destinationFilters: [iOS]
 
   DeepSeekWatch Watch App:
     type: application.watchapp2
