@@ -19,33 +19,46 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate
 
-      - name: Archive iPhone app with embedded Watch app
+      - name: Build Watch app
+        run: |
+          xcodebuild \
+            -project DeepSeekWatch.xcodeproj \
+            -scheme "DeepSeekWatch Watch App" \
+            -sdk watchos \
+            -configuration Release \
+            -derivedDataPath build/watch \
+            -destination 'generic/platform=watchOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Build iPhone container
         run: |
           xcodebuild \
             -project DeepSeekWatch.xcodeproj \
             -scheme DeepSeekWatch \
             -sdk iphoneos \
             -configuration Release \
-            -archivePath build/DeepSeekWatch.xcarchive \
+            -derivedDataPath build/ios \
+            -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            archive
+            build
 
-      - name: Verify embedded Watch app
+      - name: Embed Watch app and package IPA
         run: |
-          APP_PATH="build/DeepSeekWatch.xcarchive/Products/Applications/DeepSeekWatch.app"
-          test -d "$APP_PATH"
-          find "$APP_PATH" -maxdepth 3 -type d -name "*Watch*.app" -print
-          test -d "$APP_PATH/Watch/DeepSeekWatch.app" || test -d "$APP_PATH/PlugIns/DeepSeekWatch.app"
+          IOS_APP=$(find build/ios/Build/Products -path "*/Release-iphoneos/DeepSeekWatch.app" -type d | head -n 1)
+          WATCH_APP=$(find build/watch/Build/Products -name "DeepSeekWatch Watch App.app" -type d | head -n 1)
+          test -d "$IOS_APP"
+          test -d "$WATCH_APP"
+          mkdir -p "$IOS_APP/Watch" Payload
+          cp -R "$WATCH_APP" "$IOS_APP/Watch/"
+          cp -R "$IOS_APP" Payload/
+          test -d "Payload/DeepSeekWatch.app/Watch/DeepSeekWatch Watch App.app"
+          zip -qry DeepSeekWatch-complete-unsigned.ipa Payload
 
-      - name: Package unsigned IPA
-        run: |
-          mkdir -p Payload
-          cp -R "build/DeepSeekWatch.xcarchive/Products/Applications/DeepSeekWatch.app" Payload/
-          zip -qry DeepSeekWatch-unsigned.ipa Payload
-
-      - name: Upload IPA artifact
+      - name: Upload complete IPA
         uses: actions/upload-artifact@v4
         with:
           name: DeepSeekWatch-complete-unsigned-IPA
-          path: DeepSeekWatch-unsigned.ipa
+          path: DeepSeekWatch-complete-unsigned.ipa
