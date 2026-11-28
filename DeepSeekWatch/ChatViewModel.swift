@@ -36,7 +36,7 @@ final class ChatViewModel: ObservableObject {
 
     func saveKey() {
         do { try keychain.save(apiKey.trimmingCharacters(in: .whitespacesAndNewlines)) }
-        catch { error = error.localizedDescription }
+        catch { self.error = error.localizedDescription }
     }
 
     private func persist() {
