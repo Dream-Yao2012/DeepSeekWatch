@@ -24,7 +24,7 @@ targets:
       INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
 
   DeepSeekWatch Watch App:
-    type: application.watchapp2
+    type: application
     platform: watchOS
     sources:
       - path: DeepSeekWatch
