@@ -19,51 +19,34 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate
 
-      - name: Build Watch app
-        run: |
-          xcodebuild \
-            -project DeepSeekWatch.xcodeproj \
-            -scheme "DeepSeekWatch Watch App" \
-            -sdk watchos \
-            -configuration Release \
-            -derivedDataPath build/watch \
-            -destination 'generic/platform=watchOS' \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            build
-
-      - name: Build iPhone container
+      - name: Build iPhone app with embedded Watch app
         run: |
           xcodebuild \
             -project DeepSeekWatch.xcodeproj \
             -scheme DeepSeekWatch \
             -sdk iphoneos \
             -configuration Release \
-            -derivedDataPath build/ios \
+            -derivedDataPath build \
             -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             build
 
-      - name: Embed Watch app and package IPA
+      - name: Verify Watch embedding
         run: |
-          IOS_APP=$(find build/ios/Build/Products -path "*/Release-iphoneos/DeepSeekWatch.app" -type d | head -n 1)
-          WATCH_APP=$(find build/watch/Build/Products -path "*/Release-watchos/DeepSeekWatch.app" -type d | head -n 1)
-          echo "IOS_APP=$IOS_APP"
-          echo "WATCH_APP=$WATCH_APP"
-          find build/ios/Build/Products -maxdepth 3 -type d -name "*.app" -print
-          find build/watch/Build/Products -maxdepth 3 -type d -name "*.app" -print
-          test -d "$IOS_APP"
-          test -d "$WATCH_APP"
-          mkdir -p "$IOS_APP/Watch" Payload
-          cp -R "$WATCH_APP" "$IOS_APP/Watch/"
-          cp -R "$IOS_APP" Payload/
-          WATCH_NAME=$(basename "$WATCH_APP")
-          EMBEDDED_APP=$(find "Payload/DeepSeekWatch.app" -path "*/Watch/$WATCH_NAME" -type d | head -n 1)
-          test -d "$EMBEDDED_APP"
+          APP_PATH=$(find build/Build/Products -path "*/Release-iphoneos/DeepSeekWatch.app" -type d | head -n 1)
+          test -d "$APP_PATH"
+          find "$APP_PATH" -maxdepth 3 -type d -name "*.app" -print
+          test -n "$(find "$APP_PATH" -path "*/Watch/*.app" -type d -print -quit)"
+
+      - name: Package IPA like AutoWrite
+        run: |
+          APP_PATH=$(find build/Build/Products -path "*/Release-iphoneos/DeepSeekWatch.app" -type d | head -n 1)
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
           zip -qry DeepSeekWatch-complete-unsigned.ipa Payload
 
-      - name: Upload complete IPA
+      - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: DeepSeekWatch-complete-unsigned-IPA
