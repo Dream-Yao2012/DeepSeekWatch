@@ -29,7 +29,7 @@ final class ChatViewModel: ObservableObject {
                 messages.append(ChatMessage(role: .assistant,
                     content: try await client.send(messages: messages, apiKey: apiKey)))
                 persist()
-            } catch { error = error.localizedDescription }
+            } catch { self.error = error.localizedDescription }
             sending = false
         }
     }
