@@ -16,7 +16,7 @@
   700000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
   700000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
   700000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-  666666666666666666666666 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = DeepSeekWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  666666666666666666666666 = {isa = PBXFileReference; explicitFileType = wrapper.application.watchapp2; path = DeepSeekWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
   800000000000000000000001 = {isa = PBXBuildFile; fileRef = 700000000000000000000001; };
   800000000000000000000002 = {isa = PBXBuildFile; fileRef = 700000000000000000000002; };
   800000000000000000000003 = {isa = PBXBuildFile; fileRef = 700000000000000000000003; };
@@ -30,7 +30,7 @@
   444444444444444444444444 = {isa = PBXNativeTarget; buildConfigurationList = 999999999999999999999998; buildPhases = (900000000000000000000001,900000000000000000000002,900000000000000000000003); name = DeepSeekWatch; productName = DeepSeekWatch; productReference = 666666666666666666666666; productType = "com.apple.product-type.application.watchapp2"; };
   AAAAAAAAAAAAAAAAAAAAAAAA = {isa = XCBuildConfiguration; buildSettings = {SWIFT_VERSION = 6.0;}; name = Debug; };
   BBBBBBBBBBBBBBBBBBBBBBBB = {isa = XCBuildConfiguration; buildSettings = {SWIFT_VERSION = 6.0;}; name = Release; };
-  CCCCCCCCCCCCCCCCCCCCCCCC = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; CODE_SIGNING_REQUIRED = NO; INFOPLIST_FILE = DeepSeekWatch/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.dreamyao2012.DeepSeekWatch; PRODUCT_NAME = DeepSeekWatch; SDKROOT = watchos; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 4; WATCHOS_DEPLOYMENT_TARGET = 26.0;}; name = Debug; };
+  CCCCCCCCCCCCCCCCCCCCCCCC = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; CODE_SIGNING_REQUIRED = NO; INFOPLIST_FILE = DeepSeekWatch/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.dreamyao2012.DeepSeekWatch; PRODUCT_NAME = DeepSeekWatch; SDKROOT = watchos; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 4; ARCHS = arm64; ONLY_ACTIVE_ARCH = YES; VALID_ARCHS = arm64; WATCHOS_DEPLOYMENT_TARGET = 11.5;}; name = Debug; };
   DDDDDDDDDDDDDDDDDDDDDDDD = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; CODE_SIGNING_REQUIRED = NO; INFOPLIST_FILE = DeepSeekWatch/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.dreamyao2012.DeepSeekWatch; PRODUCT_NAME = DeepSeekWatch; SDKROOT = watchos; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 4; WATCHOS_DEPLOYMENT_TARGET = 26.0;}; name = Release; };
   999999999999999999999999 = {isa = XCConfigurationList; buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAAAA,BBBBBBBBBBBBBBBBBBBBBBBB); defaultConfigurationName = Release; };
   999999999999999999999998 = {isa = XCConfigurationList; buildConfigurations = (CCCCCCCCCCCCCCCCCCCCCCCC,DDDDDDDDDDDDDDDDDDDDDDDD); defaultConfigurationName = Release; };
