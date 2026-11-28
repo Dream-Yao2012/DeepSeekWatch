@@ -54,7 +54,8 @@ jobs:
           mkdir -p "$IOS_APP/Watch" Payload
           cp -R "$WATCH_APP" "$IOS_APP/Watch/"
           cp -R "$IOS_APP" Payload/
-          test -d "Payload/DeepSeekWatch.app/Watch/DeepSeekWatch Watch App.app"
+          WATCH_NAME=$(basename "$WATCH_APP")
+          test -d "Payload/DeepSeekWatch.app/Watch/$WATCH_NAME"
           zip -qry DeepSeekWatch-complete-unsigned.ipa Payload
 
       - name: Upload complete IPA
